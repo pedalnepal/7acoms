@@ -61,6 +61,37 @@ class AdminDashboardTest extends TestCase
             ->assertSeeInOrder(['1', 'Total Abstract Submissions']);
     }
 
+    public function test_the_dashboard_counts_registrations_by_payment_status(): void
+    {
+        $counts = [
+            Registration::PAYMENT_PAID    => 3,
+            Registration::PAYMENT_PENDING => 2,
+            Registration::PAYMENT_FAILED  => 1,
+            Registration::PAYMENT_UNPAID  => 1,
+        ];
+
+        foreach ($counts as $status => $count) {
+            for ($i = 0; $i < $count; $i++) {
+                $this->registration(['payment_status' => $status, 'payment_reference' => (string) Str::uuid()]);
+            }
+        }
+
+        $this->registration([
+            'payment_status'    => Registration::PAYMENT_PAID,
+            'payment_reference' => (string) Str::uuid(),
+        ])->delete();
+
+        $this->actingAs($this->admin(), 'web')
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertViewHas('totalRegistrations', 7)
+            ->assertViewHas('paidRegistrations', 3)
+            ->assertViewHas('pendingRegistrations', 2)
+            ->assertViewHas('failedRegistrations', 1)
+            ->assertViewHas('unpaidRegistrations', 1)
+            ->assertSee(route('registration.index', ['status' => 'failed']));
+    }
+
     public function test_a_soft_deleted_registration_or_abstract_is_not_counted(): void
     {
         $this->registration()->delete();
