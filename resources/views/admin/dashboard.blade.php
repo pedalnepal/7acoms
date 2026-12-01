@@ -4,36 +4,30 @@
 @include('admin.common.flash')
 
 {{-- Welcome --}}
-<div class="card dash-card border-0 shadow-sm mb-4">
-    <div class="card-body p-4">
-        <div class="d-flex align-items-center gap-3 flex-wrap">
-            <div class="admin-welcome-avatar">
-                <span>{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
-            </div>
-            <div>
-                <h1 class="admin-page-title mb-1">Welcome back, {{ auth()->user()->name }}</h1>
-                <p class="text-muted mb-0">{{ now()->format('l, d F Y') }} &mdash; {{ config('app.name', '') }} Admin Panel</p>
-            </div>
-        </div>
-    </div>
+<div class="mb-3">
+    <h1 class="admin-page-title mb-1">Welcome back, {{ auth()->user()->name }}</h1>
+    <p class="text-muted small mb-0">{{ now()->format('l, d F Y') }} &mdash; {{ config('app.name', '') }} Admin Panel</p>
 </div>
 
 {{-- Registrations --}}
-@include('admin.registration._stats', ['counts' => $registrationCounts])
+<div class="card admin-panel-card mb-3">
+    <div class="card-header admin-panel-card-header d-flex align-items-center justify-content-between py-2">
+        <h2 class="dash-section-title">Registrations</h2>
+        <a href="{{ route('registration.index') }}" class="small text-decoration-none">View all</a>
+    </div>
+    @include('admin.registration._stats', ['counts' => $registrationCounts])
+</div>
 
 {{-- Abstracts --}}
-<div class="row g-3 mb-4">
-    <div class="col-sm-6 col-xl-3">
-        <a href="{{ route('abstract.index') }}" class="dashboard-stat-link">
-            <div class="card admin-panel-card dashboard-stat-card h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="dashboard-stat-icon"><i class="fa-solid fa-file-lines"></i></div>
-                    <div>
-                        <div class="dashboard-stat-value">{{ number_format($totalAbstracts) }}</div>
-                        <div class="dashboard-stat-label">Total Abstract Submissions</div>
-                    </div>
-                </div>
-            </div>
+<div class="card admin-panel-card mb-4">
+    <div class="card-header admin-panel-card-header d-flex align-items-center justify-content-between py-2">
+        <h2 class="dash-section-title">Abstracts</h2>
+        <a href="{{ route('abstract.index') }}" class="small text-decoration-none">View all</a>
+    </div>
+    <div class="dash-stats">
+        <a href="{{ route('abstract.index') }}" class="dash-stat dash-stat-all">
+            <span class="dash-stat-value">{{ number_format($totalAbstracts) }}</span>
+            <span class="dash-stat-label">Total Abstract Submissions</span>
         </a>
     </div>
 </div>

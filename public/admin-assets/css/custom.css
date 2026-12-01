@@ -519,32 +519,52 @@ header {
   padding-top: 1.25rem;
   margin-top: 1.5rem;
 }
-.admin-welcome-avatar {
-  width: 72px;
-  height: 72px;
-  background: linear-gradient(135deg, #206000 0%, #2c8c01 100%);
-  color: #fff;
-  font-size: 1.65rem;
-  font-weight: 700;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 3px solid #fff;
-  box-shadow: 0 4px 14px rgba(22, 61, 6, 0.2);
-  flex-shrink: 0;
+/* Dashboard */
+.dash-section-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a2e14;
 }
-
-.dashboard-stat-link {
-  display: block;
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+.dash-stat {
+  --stat-color: #206000;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 1.1rem;
+  border-left: 1px solid rgba(22, 61, 6, 0.08);
+  margin-left: -1px;
   text-decoration: none;
 }
-.dashboard-stat-card {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+.dash-stat:hover {
+  background: #f6f8f5;
 }
-.dashboard-stat-link:hover .dashboard-stat-card {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(22, 61, 6, 0.14);
+.dash-stat-paid { --stat-color: #198754; }
+.dash-stat-pending { --stat-color: #e0a800; }
+.dash-stat-failed { --stat-color: #dc3545; }
+.dash-stat-unpaid { --stat-color: #6c757d; }
+.dash-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1a2e14;
+}
+.dash-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+.dash-stat-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--stat-color);
 }
 /* Registration list: count tabs */
 .reg-tiles {
@@ -629,32 +649,6 @@ header {
 .reg-pill-paid { background: #e3f3ea; color: #12663f; }
 .reg-pill-pending { background: #fff3cd; color: #7a5b00; }
 .reg-pill-failed { background: #fbe5e7; color: #a52834; }
-.dashboard-stat-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #206000 0%, #2c8c01 100%);
-  color: #fff;
-  font-size: 1.35rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.dashboard-stat-value {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: #1a2e14;
-  line-height: 1.2;
-}
-.dashboard-stat-label {
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: #6c757d;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
 /* Select2 admin styling */
 .select2-container {
   width: 100% !important;
