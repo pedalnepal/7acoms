@@ -546,50 +546,89 @@ header {
   transform: translateY(-2px);
   box-shadow: 0 8px 28px rgba(22, 61, 6, 0.14);
 }
-/* Registration list count tiles */
+/* Registration list: count tabs */
 .reg-tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid rgba(22, 61, 6, 0.09);
 }
 .reg-tile {
   --tile-color: #206000;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.85rem 1rem;
-  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
   border: 1px solid #e3e8e0;
-  border-left: 4px solid var(--tile-color);
-  border-radius: 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: #495057;
   text-decoration: none;
-  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.reg-tile::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tile-color);
 }
 .reg-tile:hover {
-  box-shadow: 0 6px 18px rgba(22, 61, 6, 0.12);
+  background: #f6f8f5;
+  color: #1a2e14;
 }
 .reg-tile-paid { --tile-color: #198754; }
 .reg-tile-pending { --tile-color: #e0a800; }
 .reg-tile-failed { --tile-color: #dc3545; }
 .reg-tile-unpaid { --tile-color: #6c757d; }
 .reg-tile[aria-current="page"] {
-  background: #f3f8f0;
   border-color: var(--tile-color);
-}
-.reg-tile-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #6c757d;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.reg-tile-value {
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.1;
+  background: #f3f8f0;
   color: #1a2e14;
 }
+.reg-tile-value {
+  font-weight: 700;
+  color: #1a2e14;
+}
+/* Registration list: table */
+.reg-list .reg-table thead th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6c757d;
+  background: #f6f8f5;
+  white-space: nowrap;
+}
+.reg-list .reg-table th,
+.reg-list .reg-table td {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+}
+.reg-name {
+  font-weight: 600;
+  color: #1a2e14;
+}
+.reg-sub {
+  font-size: 0.78rem;
+  color: #6c757d;
+}
+.reg-code {
+  font-family: SFMono-Regular, Consolas, monospace;
+  font-size: 0.8rem;
+}
+.reg-pill {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #eceef0;
+  color: #495057;
+}
+.reg-pill-paid { background: #e3f3ea; color: #12663f; }
+.reg-pill-pending { background: #fff3cd; color: #7a5b00; }
+.reg-pill-failed { background: #fbe5e7; color: #a52834; }
 .dashboard-stat-icon {
   width: 56px;
   height: 56px;

@@ -12,12 +12,8 @@
     ];
 @endphp
 
-@unless($trashed)
-    @include('admin.registration._tiles', ['counts' => $counts, 'activeStatus' => $status])
-@endunless
-
-<div class="card admin-panel-card">
-    <div class="card-header admin-panel-card-header d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+<div class="card admin-panel-card reg-list">
+    <div class="card-header admin-panel-card-header d-flex flex-wrap align-items-center justify-content-between gap-3 py-2">
         <h1 class="admin-page-title mb-0">
             Registrations
             <span class="badge bg-secondary fw-normal align-middle">{{ $registrations->total() }}</span>
@@ -31,7 +27,11 @@
         </div>
     </div>
 
-    <div class="card-body border-bottom py-3">
+    @unless($trashed)
+        @include('admin.registration._tiles', ['counts' => $counts, 'activeStatus' => $status])
+    @endunless
+
+    <div class="card-body border-bottom py-2">
         <form method="get" action="{{ route('registration.index') }}" class="row gy-2 gx-2 align-items-center">
             @if($trashed)
                 <input type="hidden" name="trashed" value="1">
@@ -58,16 +58,13 @@
 
     <div class="card-body p-0">
         <div class="table-responsive">
-            <table class="table admin-table table-hover mb-0 align-middle">
+            <table class="table admin-table reg-table table-hover mb-0 align-middle">
                 <thead>
                     <tr>
                         <th>#</th>
                         <th>Payment Ref</th>
-                        <th>Full Name</th>
-                        <th>Email</th>
-                        <th>Phone</th>
+                        <th>Delegate</th>
                         <th>Category</th>
-                        <th>NAOMS</th>
                         <th>Payment</th>
                         <th>Submitted</th>
                         <th class="text-end">Action</th>
@@ -78,7 +75,7 @@
                         // Block form deliberately: Blade pairs raw php blocks with a
                         // non-greedy match, so the parenthesised inline form here would
                         // pair with the block terminator further down this file (the
-                        // $badge assignment) and swallow every directive in between,
+                        // $paymentStatus assignment) and swallow every directive in between,
                         // including the loop.
                         $i = ($registrations->currentPage() - 1) * $registrations->perPage();
                     @endphp
@@ -86,21 +83,22 @@
                         @php $i++; @endphp
                         <tr>
                             <th scope="row">{{ $i }}</th>
-                            <td class="text-nowrap">{{ $registration->paymentCode() }}</td>
-                            <td>{{ $registration->full_name }}</td>
-                            <td>{{ $registration->email }}</td>
-                            <td>{{ $registration->phone }}</td>
-                            <td>{{ $registration->category }}</td>
-                            <td>{{ $registration->naoms_member }}</td>
+                            <td class="text-nowrap"><span class="reg-code">{{ $registration->paymentCode() }}</span></td>
+                            <td>
+                                <div class="reg-name">{{ $registration->full_name }}</div>
+                                <div class="reg-sub">{{ implode(' · ', array_filter([$registration->email, $registration->phone])) }}</div>
+                            </td>
+                            <td>
+                                <div>{{ $registration->category }}</div>
+                                @if($registration->naoms_member)
+                                    <div class="reg-sub">NAOMS: {{ $registration->naoms_member }}</div>
+                                @endif
+                            </td>
                             <td>
                                 @php
-                                    $badge = [
-                                        'paid'    => 'success',
-                                        'pending' => 'warning',
-                                        'failed'  => 'danger',
-                                    ][$registration->payment_status] ?? 'secondary';
+                                    $paymentStatus = $registration->payment_status ?? 'unpaid';
                                 @endphp
-                                <span class="badge bg-{{ $badge }}">{{ ucfirst($registration->payment_status ?? 'unpaid') }}</span>
+                                <span class="reg-pill reg-pill-{{ $paymentStatus }}">{{ ucfirst($paymentStatus) }}</span>
                                 @if(!$trashed)
                                     <button type="button"
                                             class="btn btn-link btn-sm p-0 ms-1 align-baseline js-payment-status"
@@ -124,26 +122,29 @@
                                     </div>
                                 @endif
                             </td>
-                            <td class="text-nowrap">{{ $registration->created_at ? $registration->created_at->format('d M Y, h:i A') : '' }}</td>
+                            <td class="text-nowrap">
+                                <div>{{ $registration->created_at?->format('d M Y') }}</div>
+                                <div class="reg-sub">{{ $registration->created_at?->format('h:i A') }}</div>
+                            </td>
                             <td class="text-end text-nowrap">
-                                <a class="btn waves-effect waves-light btn-sm btn-info" href="{{ route('registration.admin.show', $registration->id) }}">View</a>
+                                <a class="btn btn-sm btn-outline-primary" href="{{ route('registration.admin.show', $registration->id) }}">View</a>
                                 @if($trashed)
                                     <form action="{{ route('registration.restore', $registration->id) }}" method="post" class="d-inline">
                                         @csrf
-                                        <button type="submit" class="btn waves-effect waves-light btn-sm btn-success">Restore</button>
+                                        <button type="submit" class="btn btn-sm btn-outline-success">Restore</button>
                                     </form>
                                 @else
                                     <form action="{{ route('registration.destroy', $registration->id) }}" method="post" class="d-inline" onsubmit="return confirm('Are you sure?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn waves-effect waves-light btn-sm btn-danger">Trash</button>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Trash</button>
                                     </form>
                                 @endif
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="10" class="admin-table-empty">
+                            <td colspan="7" class="admin-table-empty">
                                 @if($search !== '' || $status !== '')
                                     No registrations match this search.
                                 @else

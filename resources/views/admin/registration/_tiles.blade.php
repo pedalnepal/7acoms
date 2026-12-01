@@ -1,5 +1,5 @@
 {{--
-    Count tiles above the registration list; each one is also a status filter.
+    Count tabs on the registration list; each one is also a status filter.
     $counts       from Registration::paymentStatusCounts()
     $activeStatus the list's current status filter ('' for all)
 --}}
