@@ -84,11 +84,7 @@ class AdminDashboardTest extends TestCase
         $this->actingAs($this->admin(), 'web')
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertViewHas('totalRegistrations', 7)
-            ->assertViewHas('paidRegistrations', 3)
-            ->assertViewHas('pendingRegistrations', 2)
-            ->assertViewHas('failedRegistrations', 1)
-            ->assertViewHas('unpaidRegistrations', 1)
+            ->assertViewHas('registrationCounts', ['all' => 7, 'paid' => 3, 'pending' => 2, 'failed' => 1, 'unpaid' => 1])
             ->assertSee(route('registration.index', ['status' => 'failed']));
     }
 

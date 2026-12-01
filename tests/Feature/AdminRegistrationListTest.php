@@ -97,6 +97,23 @@ class AdminRegistrationListTest extends TestCase
             ->assertDontSee($failed->full_name);
     }
 
+    public function test_the_list_shows_overall_counts_whatever_the_filter(): void
+    {
+        $this->registration(['payment_status' => Registration::PAYMENT_PAID]);
+        $this->registration(['payment_reference' => (string) Str::uuid()]);
+
+        $this->actingAs($this->admin(), 'web')
+            ->get(route('registration.index', ['status' => Registration::PAYMENT_PAID]))
+            ->assertOk()
+            ->assertViewHas('counts', ['all' => 2, 'paid' => 1, 'pending' => 0, 'failed' => 0, 'unpaid' => 1])
+            ->assertSee('Unpaid Registrations');
+
+        $this->actingAs($this->admin(), 'web')
+            ->get(route('registration.index') . '?trashed')
+            ->assertOk()
+            ->assertDontSee('Unpaid Registrations');
+    }
+
     public function test_a_soft_deleted_registration_is_hidden_unless_trashed_is_requested(): void
     {
         $registration = $this->registration();

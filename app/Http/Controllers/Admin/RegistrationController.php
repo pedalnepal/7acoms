@@ -44,6 +44,8 @@ class RegistrationController extends Controller
             'search'        => $search,
             'status'        => $status,
             'trashed'       => $trashed,
+            // Overall totals, independent of the search and status filter.
+            'counts'        => $trashed ? null : Registration::paymentStatusCounts(),
         ]);
     }
 

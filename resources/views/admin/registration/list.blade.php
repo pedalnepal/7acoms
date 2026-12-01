@@ -12,6 +12,10 @@
     ];
 @endphp
 
+@unless($trashed)
+    @include('admin.registration._stats', ['counts' => $counts, 'activeStatus' => $status])
+@endunless
+
 <div class="card admin-panel-card">
     <div class="card-header admin-panel-card-header d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
         <h1 class="admin-page-title mb-0">

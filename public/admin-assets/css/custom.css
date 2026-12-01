@@ -546,6 +546,9 @@ header {
   transform: translateY(-2px);
   box-shadow: 0 8px 28px rgba(22, 61, 6, 0.14);
 }
+.dashboard-stat-link[aria-current="page"] .dashboard-stat-card {
+  box-shadow: 0 0 0 2px #2c8c01;
+}
 .dashboard-stat-icon {
   width: 56px;
   height: 56px;

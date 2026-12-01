@@ -46,6 +46,26 @@ class Registration extends Model
         'fx_rate_date'  => 'date',
     ];
 
+    /**
+     * Registration totals for the admin cards: 'all', plus one entry per
+     * payment status. Soft-deleted registrations are left out.
+     */
+    public static function paymentStatusCounts(): array
+    {
+        $byStatus = static::query()
+            ->selectRaw('payment_status, COUNT(*) as total')
+            ->groupBy('payment_status')
+            ->pluck('total', 'payment_status');
+
+        $counts = ['all' => (int) $byStatus->sum()];
+
+        foreach ([self::PAYMENT_PAID, self::PAYMENT_PENDING, self::PAYMENT_FAILED, self::PAYMENT_UNPAID] as $status) {
+            $counts[$status] = (int) $byStatus->get($status, 0);
+        }
+
+        return $counts;
+    }
+
     public function transactions(): HasMany
     {
         return $this->hasMany(PaymentTransaction::class);
