@@ -546,8 +546,49 @@ header {
   transform: translateY(-2px);
   box-shadow: 0 8px 28px rgba(22, 61, 6, 0.14);
 }
-.dashboard-stat-link[aria-current="page"] .dashboard-stat-card {
-  box-shadow: 0 0 0 2px #2c8c01;
+/* Registration list count tiles */
+.reg-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.reg-tile {
+  --tile-color: #206000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border: 1px solid #e3e8e0;
+  border-left: 4px solid var(--tile-color);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.reg-tile:hover {
+  box-shadow: 0 6px 18px rgba(22, 61, 6, 0.12);
+}
+.reg-tile-paid { --tile-color: #198754; }
+.reg-tile-pending { --tile-color: #e0a800; }
+.reg-tile-failed { --tile-color: #dc3545; }
+.reg-tile-unpaid { --tile-color: #6c757d; }
+.reg-tile[aria-current="page"] {
+  background: #f3f8f0;
+  border-color: var(--tile-color);
+}
+.reg-tile-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.reg-tile-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1a2e14;
 }
 .dashboard-stat-icon {
   width: 56px;

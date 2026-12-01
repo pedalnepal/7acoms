@@ -13,7 +13,7 @@
 @endphp
 
 @unless($trashed)
-    @include('admin.registration._stats', ['counts' => $counts, 'activeStatus' => $status])
+    @include('admin.registration._tiles', ['counts' => $counts, 'activeStatus' => $status])
 @endunless
 
 <div class="card admin-panel-card">
