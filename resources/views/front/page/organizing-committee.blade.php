@@ -317,7 +317,7 @@
           <div class="committee-card">
             <div class="committee-photo"><img src="images/organizing-committee/Dr-Gaurav-Kunal.jpg" alt=""></div>
             <div class="committee-name-box">
-              <span class="committee-name">Dr. Gaurav Kunal</span>
+              <span class="committee-name">Dr. Gaurav Karn</span>
               <a href="mailto:brucella.gaurav@gmail.com" class="committee-email"><i class="fa-solid fa-envelope"></i>brucella.gaurav@gmail.com</a>
             </div>
           </div>
