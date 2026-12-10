@@ -77,16 +77,6 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Last date for abstract submission</th>
-              <td class="is-early">25 October 2026</td>
-              <td>8 November 2026</td>
-            </tr>
-            <tr>
-              <th scope="row">Notification of acceptance</th>
-              <td>After 15 November 2026</td>
-              <td>After 25 November 2026</td>
-            </tr>
-            <tr>
               <th scope="row">Last date for presentation file upload</th>
               <td>15 February 2027</td>
               <td>10 February 2027</td>
@@ -210,9 +200,8 @@
             <div class="accordion-body">
               <ul class="dot-list mt-0">
                 <li>Only <strong>postgraduates / trainees</strong> are eligible to submit abstracts in this category.</li>
-                <li>Last date for submission of abstracts: <strong>25 October 2026</strong>.</li>
                 <li>Submitted abstracts will be reviewed and shortlisted by the Scientific Committee. Only a few papers / e-posters from all the abstracts submitted in this category will be selected for presentation.</li>
-                <li>Selected presenters will be informed by email after <strong>15 November 2026</strong>.</li>
+                <li>Selected presenters will be informed by email.</li>
                 <li>The final presentation file (oral / e-poster) must be uploaded in its respective format before <strong>15 February 2027</strong>.</li>
                 <li>Registration for the conference is mandatory before submitting the presentation file.</li>
                 <li>Abstracts not selected in this category will be permitted to be presented as a free paper / e-poster during the conference.</li>
@@ -231,8 +220,7 @@
           <div id="g5" class="accordion-collapse collapse" data-bs-parent="#absGuide">
             <div class="accordion-body">
               <ul class="dot-list mt-0">
-                <li>Last date for submission of abstracts: <strong>8 November 2026</strong>.</li>
-                <li>Notification of acceptance will be sent after <strong>25 November 2026</strong>.</li>
+                <li>You will be notified if your abstract is accepted.</li>
                 <li>The final presentation (paper / e-poster) must be uploaded in its respective format before <strong>10 February 2027</strong>.</li>
                 <li>Registration for the conference is mandatory before submitting the presentation file.</li>
               </ul>
