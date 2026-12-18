@@ -79,7 +79,7 @@ Route::group(['namespace'=>'App\Http\Controllers\Front'], function () {
     Route::get('registration-details', 'FrontController@registrationDetails')->name('registration.details');
     Route::get('abstract-submission', 'FrontController@abstractSubmit')->name('abstract.submission');
     Route::post('abstract-submission', 'FrontController@abstractStore')
-        ->middleware('throttle:6,1')
+        ->middleware(['throttle:public-forms', 'spam.guard'])
         ->name('abstract.store');
     Route::get('venue-details', 'FrontController@venueDetails')->name('venue.details');
     Route::get('accommodation', 'FrontController@accommodation')->name('accommodation');
@@ -87,7 +87,7 @@ Route::group(['namespace'=>'App\Http\Controllers\Front'], function () {
     Route::get('organizing-committee', 'FrontController@organizingCommittee')->name('organizing.committee');
     Route::get('registration-form', 'FrontController@registrationForm')->name('registration.form');
     Route::post('registration-form', 'FrontController@registrationStore')
-        ->middleware('throttle:6,1')
+        ->middleware(['throttle:public-forms', 'spam.guard'])
         ->name('registration.store');
 
     // Registration payment (Cybersource Unified Checkout). The reference is an

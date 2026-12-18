@@ -69,6 +69,7 @@
       <!-- FORM -->
       <form class="form-card" id="regForm" method="POST" action="{{ route('registration.store') }}" enctype="multipart/form-data" novalidate>
         @csrf
+        <x-spam-guard />
 
         <!-- Shown by JS when the form is submitted with missing/invalid fields -->
         <div class="alert alert-danger" id="regFormAlert" role="alert" hidden

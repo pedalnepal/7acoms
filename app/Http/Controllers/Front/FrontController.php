@@ -182,12 +182,12 @@ class FrontController extends Controller
     public function abstractStore(Request $request)
     {
         $request->validate([
-            'title'            => 'required|string|max:255',
-            'authors'          => 'required|string',
-            'affiliation'      => 'required|string|max:255',
-            'presentingAuthor' => 'required|string|max:255',
+            'title'            => ['required', 'string', 'max:255', new \App\Rules\NoLinks],
+            'authors'          => ['required', 'string', 'max:2000', new \App\Rules\NoLinks],
+            'affiliation'      => ['required', 'string', 'max:255', new \App\Rules\NoLinks],
+            'presentingAuthor' => ['required', 'string', 'max:255', 'regex:/^[\pL\pM\s.\'\-]+$/u'],
             'email'            => 'required|email|max:255',
-            'phone'            => 'required|string|max:50',
+            'phone'            => ['required', 'string', 'max:50', 'regex:/^[0-9+()\-\/.,\s]+$/'],
             'designation'      => 'required|string|max:100',
             'category'         => 'required|string|max:255',
             'presType'         => 'required|string|max:100',
@@ -197,6 +197,8 @@ class FrontController extends Controller
             'references'       => 'nullable|string',
             'presFile'         => 'nullable|file|mimes:pdf,ppt,pptx,jpg,jpeg|max:51200',
         ], [
+            'presentingAuthor.regex' => 'The presenting author name may only contain letters, spaces, dots, apostrophes and hyphens.',
+            'phone.regex'    => 'The phone number may only contain digits, spaces and + ( ) - / . , characters.',
             'presFile.mimes' => 'The presentation must be a PDF, PPT, PPTX, or JPEG file.',
             'presFile.max'   => 'The presentation may not be larger than 50 MB.',
         ]);
@@ -375,11 +377,14 @@ class FrontController extends Controller
 
         $request->validate([
             'date'          => 'nullable|date',
-            'fullName'      => 'required|string|max:255',
+            // Names allow letters (any script), spaces, dots, apostrophes and
+            // hyphens only: bots put spam links here so they land in the
+            // "Dear <name>" confirmation email sent to their victim's address.
+            'fullName'      => ['required', 'string', 'max:255', 'regex:/^[\pL\pM\s.\'\-]+$/u'],
             'email'         => 'required|email|max:255',
-            'phone'         => 'required|string|max:50',
+            'phone'         => ['required', 'string', 'max:50', 'regex:/^[0-9+()\-\/.,\s]+$/'],
             'designation'   => ['required', \Illuminate\Validation\Rule::in($designations)],
-            'workplace'     => 'required|string|max:255',
+            'workplace'     => ['required', 'string', 'max:255', new \App\Rules\NoLinks],
             // Only Residents / Dental Surgeons / Students attach a recommendation
             // letter from the department head; hidden and optional for everyone else.
             'recommendationLetter' => 'nullable|required_if:designation,Resident/Dental Surgeons/Students|file|mimes:jpg,jpeg,png,pdf|max:4096',
@@ -388,8 +393,10 @@ class FrontController extends Controller
             'regFor'        => ['required', \Illuminate\Validation\Rule::in(['Conference', 'Conference + Hands-on Course', 'Conference + Master Class', 'Conference + Hands-on Course + Master Class'])],
             'category'      => ['required', \Illuminate\Validation\Rule::in($eligible)],
             'paymentReceipt'=> 'nullable|file|mimes:jpg,jpeg,png,pdf|max:4096',
-            'others'        => 'nullable|string|max:2000',
+            'others'        => ['nullable', 'string', 'max:2000', new \App\Rules\NoLinks],
         ], [
+            'fullName.regex'                  => 'The full name may only contain letters, spaces, dots, apostrophes and hyphens.',
+            'phone.regex'                     => 'The phone number may only contain digits, spaces and + ( ) - / . , characters.',
             'designation.in'                  => 'Please choose a valid designation.',
             'recommendationLetter.required_if' => 'Please upload the recommendation letter from the department head.',
             'recommendationLetter.mimes'       => 'The recommendation letter must be a JPG, PNG or PDF file.',

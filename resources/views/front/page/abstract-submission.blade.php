@@ -310,6 +310,7 @@
       <!-- FORM -->
       <form class="form-card" id="abstractForm" method="POST" action="{{ route('abstract.store') }}" enctype="multipart/form-data" novalidate>
         @csrf
+        <x-spam-guard />
 
         <!-- Shown by JS when the form is submitted with missing/invalid fields -->
         <div class="alert alert-danger" id="abstractFormAlert" role="alert" hidden
